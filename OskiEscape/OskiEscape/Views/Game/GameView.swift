@@ -11,10 +11,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct GameView: View {
     @Environment(GameViewModel.self) private var game
     @Environment(Router.self) private var router
+    @Environment(\.modelContext) private var modelContext
 
     // When true, the grid slides a little to the side. Used to "shake" on a mistake.
     @State private var shakeGrid = false
@@ -81,6 +83,9 @@ struct GameView: View {
         case .hitWall, .hitHazard:
             shake()
         case .escaped:
+            let record = GameRecord(seconds: game.secondsElapsed, errors: game.errors)
+            modelContext.insert(record)
+            try? modelContext.save()
             // Wait a moment so the player sees Oski reach the exit, then celebrate.
             Task {
                 try? await Task.sleep(for: .milliseconds(500))
@@ -112,4 +117,5 @@ struct GameView: View {
     }
     .environment(GameViewModel())
     .environment(Router())
+    .modelContainer(for: GameRecord.self, inMemory: true)
 }

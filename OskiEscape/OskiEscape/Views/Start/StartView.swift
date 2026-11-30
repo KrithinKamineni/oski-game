@@ -7,6 +7,7 @@
 
 
 import SwiftUI
+import SwiftData
 
 struct StartView: View {
     @Environment(GameViewModel.self) private var game
@@ -16,6 +17,22 @@ struct StartView: View {
     @State private var oskiAppeared = false
     // Tapping Oski makes him bounce, like the tortoise example in Lecture 7.
     @State private var oskiTapped = false
+    @Query private var records: [GameRecord]
+
+    /// The saved game with the fastest time (nil if nothing is saved yet).
+    private var bestRecord: GameRecord? {
+        var best: GameRecord? = nil
+        for record in records {
+            if let currentBest = best {
+                if record.seconds < currentBest.seconds {
+                    best = record
+                }
+            } else {
+                best = record
+            }
+        }
+        return best
+    }
 
     var body: some View {
         ZStack {
@@ -49,7 +66,12 @@ struct StartView: View {
                 }
 
                 Spacer()
-
+                if let best = bestRecord {
+                    Text("Best: \(best.formattedTime) · \(best.errors) errors")
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color.oskiGold)
+                        .padding(.bottom, 8)
+                }
                 Text("Read the clues. Make your escape.")
                     .font(.system(size: 16, weight: .medium, design: .rounded))
                     .foregroundStyle(Color.white.opacity(0.7))
@@ -109,4 +131,5 @@ struct ManholeOskiView: View {
     }
     .environment(GameViewModel())
     .environment(Router())
+    .modelContainer(for: GameRecord.self, inMemory: true)
 }
