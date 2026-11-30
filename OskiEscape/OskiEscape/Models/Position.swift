@@ -31,6 +31,6 @@ struct Position: Hashable {
     }
 
     func distance(to other: Position) -> Int {
-        abs(column - other.column) + abs(row - other.row)
+        return abs(column - other.column) + abs(row - other.row)
     }
 }

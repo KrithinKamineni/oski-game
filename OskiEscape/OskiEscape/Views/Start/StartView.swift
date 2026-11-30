@@ -1,0 +1,112 @@
+//
+//  StartView.swift
+//  OskiEscape
+//
+//  Created by Krithin K on 11/29/26.
+//
+
+
+import SwiftUI
+
+struct StartView: View {
+    @Environment(GameViewModel.self) private var game
+    @Environment(Router.self) private var router
+
+    // Used to pop Oski in when the screen appears (Lecture 7: scaleEffect + withAnimation).
+    @State private var oskiAppeared = false
+    // Tapping Oski makes him bounce, like the tortoise example in Lecture 7.
+    @State private var oskiTapped = false
+
+    var body: some View {
+        ZStack {
+            SewerBackground()
+
+            VStack(alignment: .leading, spacing: 0) {
+                // Title + tagline
+                Text("Oski Escape")
+                    .font(.system(size: 44, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Color.oskiGold)
+
+                Text("Find your way out of\nthe Berkeley sewers.")
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .foregroundStyle(Color.white)
+                    .padding(.top, 8)
+
+                Spacer()
+
+                // Oski on the manhole cover, centered
+                HStack {
+                    Spacer()
+                    ManholeOskiView()
+                        .scaleEffect(oskiAppeared ? 1 : 0.6)
+                        .opacity(oskiAppeared ? 1 : 0)
+                        .scaleEffect(oskiTapped ? 1.1 : 1)
+                        .animation(.bouncy, value: oskiTapped)
+                        .onTapGesture {
+                            oskiTapped.toggle()
+                        }
+                    Spacer()
+                }
+
+                Spacer()
+
+                Text("Read the clues. Make your escape.")
+                    .font(.system(size: 16, weight: .medium, design: .rounded))
+                    .foregroundStyle(Color.white.opacity(0.7))
+                    .padding(.bottom, 20)
+
+                Button {
+                    game.startNewMaze()
+                    router.goToGame()
+                } label: {
+                    Text("Start Game")
+                        .primaryGameButton()
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 40)
+            .padding(.bottom, 24)
+        }
+        .navigationBarBackButtonHidden(true)
+        .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            withAnimation(.bouncy) {
+                oskiAppeared = true
+            }
+        }
+    }
+}
+
+// Oski sitting on a round sewer cover.
+struct ManholeOskiView: View {
+    var body: some View {
+        ZStack {
+            // Shadow edge
+            Circle()
+                .fill(Color.pipeDark)
+                .frame(width: 250, height: 250)
+                .offset(y: 8)
+            // Cover
+            Circle()
+                .fill(Color.pipe)
+                .frame(width: 250, height: 250)
+            // Inner ring
+            Circle()
+                .stroke(Color.white.opacity(0.15), lineWidth: 3)
+                .frame(width: 210, height: 210)
+
+            Image("oski")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 190, height: 190)
+        }
+    }
+}
+
+#Preview {
+    NavigationStack {
+        StartView()
+    }
+    .environment(GameViewModel())
+    .environment(Router())
+}

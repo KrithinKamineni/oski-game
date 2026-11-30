@@ -29,12 +29,12 @@ extension Color {
     static let gasOrange = Color(red: 232 / 255, green: 120 / 255, blue: 62 / 255)
     static let mudBrown = Color(red: 140 / 255, green: 98 / 255, blue: 62 / 255)
 
-    /// The color that goes with each kind of trap.
-//    static func color(for hazard: Hazard) -> Color {
-//        switch hazard {
-//        case .flood: return .floodBlue
-//        case .gasLeak: return .gasOrange
-//        case .mud: return .mudBrown
-//        }
-//    }
+    // The color that goes with each kind of trap.
+    static func color(for hazard: Hazard) -> Color {
+        switch hazard {
+        case .flood: return .floodBlue
+        case .gasLeak: return .gasOrange
+        case .mud: return .mudBrown
+        }
+    }
 }
