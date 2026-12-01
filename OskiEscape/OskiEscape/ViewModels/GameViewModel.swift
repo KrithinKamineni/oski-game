@@ -29,8 +29,7 @@ enum CellState {
 
 // @Observable means any view that reads these properties
 // redraws automatically when they change, just like @State.
-// @MainActor makes sure the timer always updates the screen safely.
-@MainActor
+
 @Observable
 class GameViewModel {
     var maze: Maze
@@ -122,8 +121,10 @@ class GameViewModel {
         if position == maze.exit {
             return .exit
         }
-        if revealedHazards.contains(position), let hazard = maze.hazards[position] {
-            return .revealedHazard(hazard)
+        if revealedHazards.contains(position) {
+            if let hazard = maze.hazards[position] {
+                return .revealedHazard(hazard)
+            }
         }
         if maze.safeCells.contains(position) {
             return .safe

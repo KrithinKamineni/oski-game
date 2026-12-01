@@ -52,7 +52,7 @@ struct GameView: View {
 
                     HStack(alignment: .top, spacing: 12) {
                         ClueListView(clues: game.maze.clues)
-                        Spacer(minLength: 0)
+                        Spacer()
                         DPadView { direction in
                             handleMove(direction)
                         }
@@ -62,7 +62,7 @@ struct GameView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 20)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            
         }
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)   // hide the empty nav bar so we get the space back
@@ -73,8 +73,9 @@ struct GameView: View {
     private func handleMove(_ direction: Direction) {
         // withAnimation around the move makes Oski slide to his new cell
         // (see the .offset on OskiTokenView in MazeGridView).
-        let result = withAnimation(.snappy) {
-            game.move(direction)
+        var result = MoveResult.moved
+        withAnimation(.snappy) {
+            result = game.move(direction)
         }
 
         switch result {

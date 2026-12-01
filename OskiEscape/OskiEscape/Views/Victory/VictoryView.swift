@@ -24,7 +24,7 @@ struct VictoryView: View {
             SewerBackground()
 
             VStack(alignment: .leading, spacing: 0) {
-                Spacer(minLength: 20)
+                Spacer()
 
                 // Oski celebration at the top
                 HStack {
@@ -33,7 +33,7 @@ struct VictoryView: View {
                     Spacer()
                 }
 
-                Spacer(minLength: 20)
+                Spacer()
 
                 Text("Congratulations on solving the maze!")
                     .font(.system(size: 30, weight: .heavy, design: .rounded))
@@ -49,7 +49,7 @@ struct VictoryView: View {
                 ScoreboardView(time: game.formattedTime, errors: game.errors)
                     .padding(.top, 28)
 
-                Spacer(minLength: 20)
+                Spacer()
 
                 // VStack: Play Another Maze / Return to Home
                 VStack(spacing: 14) {
@@ -61,9 +61,9 @@ struct VictoryView: View {
                             .primaryGameButton()
                     }
 
-                    Button {
+                    Button(action: {
                         router.goHome()
-                    } label: {
+                    }) {
                         Text("Return to Home")
                             .secondaryGameButton()
                     }

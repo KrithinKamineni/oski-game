@@ -77,10 +77,10 @@ struct StartView: View {
                     .foregroundStyle(Color.white.opacity(0.7))
                     .padding(.bottom, 20)
 
-                Button {
+                Button(action: {
                     game.startNewMaze()
                     router.goToGame()
-                } label: {
+                }) {
                     Text("Start Game")
                         .primaryGameButton()
                 }
@@ -119,7 +119,7 @@ struct ManholeOskiView: View {
 
             Image("oski")
                 .resizable()
-                .scaledToFit()
+                .aspectRatio(contentMode: .fit)
                 .frame(width: 190, height: 190)
         }
     }

@@ -31,9 +31,9 @@ struct CelebratingOskiView: View {
 
             Image("oski")
                 .resizable()
-                .scaledToFit()
+                .aspectRatio(contentMode: .fit)
                 .frame(width: 180, height: 180)
-                .rotationEffect(.degrees(celebrate ? 0 : -15))
+                .rotationEffect(Angle(degrees: celebrate ? 0 : -15))
         }
         .scaleEffect(celebrate ? 1 : 0.3)
     }
@@ -73,7 +73,7 @@ struct ConfettiView: View {
                 RoundedRectangle(cornerRadius: 1.5)
                     .fill(piece.isGold ? Color.oskiGold : Color.white)
                     .frame(width: 6, height: 14)
-                    .rotationEffect(.degrees(piece.angle + 30))
+                    .rotationEffect(Angle(degrees: piece.angle + 30))
                     .offset(x: burst ? piece.x : 0,
                             y: burst ? piece.y : 0)
                     .opacity(burst ? 1 : 0)

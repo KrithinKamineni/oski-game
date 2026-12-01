@@ -86,7 +86,7 @@ struct OskiTokenView: View {
     var body: some View {
         Image("oski")
             .resizable()
-            .scaledToFit()
+            .aspectRatio(contentMode: .fit)
             .padding(4)
             .frame(width: size, height: size)
             .background(

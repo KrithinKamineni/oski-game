@@ -53,7 +53,6 @@ struct ScoreColumn: View {
             Text(value)
                 .font(.system(size: 40, weight: .heavy, design: .rounded))
                 .foregroundStyle(Color.white)
-                .monospacedDigit()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 18)

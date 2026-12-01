@@ -14,7 +14,6 @@ enum Screen: Hashable {
     case victory
 }
 
-@MainActor
 @Observable
 class Router {
     var path: [Screen] = []

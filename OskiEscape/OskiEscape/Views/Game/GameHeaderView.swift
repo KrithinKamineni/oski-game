@@ -52,7 +52,6 @@ struct StatLabel: View {
             Text(value)
                 .font(.system(size: 22, weight: .bold, design: .rounded))
                 .foregroundStyle(Color.white)
-                .monospacedDigit()   // numbers don't wiggle as the timer changes
         }
     }
 }
